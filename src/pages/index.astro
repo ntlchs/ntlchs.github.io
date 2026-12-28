@@ -16,8 +16,8 @@ import HologramDog from "../components/HologramDog.astro";
     </div>
     </div>
     <figure class="holo-figure">
-      <div class="holo-stage"><div class="holo-turn"><HologramDog /></div></div>
-      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause animation</button>
+      <div class="holo-stage"><div class="holo-static"><HologramDog /></div></div>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause effect</button>
     </figure>
   </section>
   <section class="section" aria-labelledby="work-heading">
@@ -49,7 +49,7 @@ import HologramDog from "../components/HologramDog.astro";
     function syncMotion() {
       if (!control) return;
       const paused = reduced.matches || document.documentElement.dataset.motion === "paused";
-      control.textContent = reduced.matches ? "Motion reduced" : paused ? "Resume animation" : "Pause animation";
+      control.textContent = reduced.matches ? "Motion reduced" : paused ? "Resume effect" : "Pause effect";
       control.setAttribute("aria-pressed", String(paused));
       control.disabled = reduced.matches;
     }

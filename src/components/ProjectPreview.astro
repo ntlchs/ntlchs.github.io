@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: string;
+  desktop: string;
+  mobile?: string;
+}
+const { name, desktop, mobile } = Astro.props;
+---
+<figure class:list={["project-preview", { "has-mobile": mobile }]}>
+  <div class="device device-desktop">
+    <div class="device-screen">
+      <img src={desktop} alt={`${name} website on desktop`} loading="lazy" decoding="async" />
+    </div>
+    <img class="device-frame" src="/images/laptop-frame.svg" alt="" width="1456" height="921" loading="lazy" />
+  </div>
+  {mobile && <div class="device device-mobile">
+    <div class="device-screen">
+      <img src={mobile} alt={`${name} website on mobile`} loading="lazy" decoding="async" />
+    </div>
+    <img class="device-frame" src="/images/mobile-frame.svg" alt="" width="813" height="1638" loading="lazy" />
+  </div>}
+</figure>

@@ -1,5 +1,6 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import TechnologyList from "../components/TechnologyList.astro";
 ---
 <PortfolioLayout title="About" description="About Natália Chies, her work at SAP and independent work in web design and development.">
   <section class="page-heading">
@@ -16,15 +17,15 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
     <div class="experience-list">
       <article class="experience-item">
         <span class="small-label">Current · SAP</span>
-        <div><h3>Observability & Infrastructure</h3><p>Cloud-native systems, logging infrastructure, deployment tooling and operational reliability.</p><div class="tech-line">Kubernetes / Docker / Helm / OpenSearch / Fluentd / CI/CD</div></div>
+        <div><h3>Observability & Infrastructure</h3><p>Cloud-native systems, logging infrastructure, deployment tooling and operational reliability.</p><TechnologyList technologies={["Kubernetes", "Docker", "Helm", "OpenSearch", "Fluentd", "CI/CD"]} /></div>
       </article>
       <article class="experience-item">
         <span class="small-label">2023 — present</span>
-        <div><h3>Freelance Web Designer & Developer</h3><p>Visual design, responsive interfaces and full-stack development for independent projects and clients.</p><div class="tech-line">Figma / React / Next.js / TypeScript / Tailwind CSS / PostgreSQL</div></div>
+        <div><h3>Freelance Web Designer & Developer</h3><p>Visual design, responsive interfaces and full-stack development for independent projects and clients.</p><TechnologyList technologies={["Figma", "React", "Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"]} /></div>
       </article>
       <article class="experience-item">
         <span class="small-label">Previous · ViuMeuPet</span>
-        <div><h3>Full-Stack Developer</h3><p>Designed and developed parts of a web application for locating lost pets, including the hero, visual identity, reusable interfaces and backend integration.</p><div class="tech-line">React / Next.js / TypeScript / PostgreSQL</div></div>
+        <div><h3>Full-Stack Developer</h3><p>Designed and developed parts of a web application for locating lost pets, including the hero, visual identity, reusable interfaces and backend integration.</p><TechnologyList technologies={["React", "Next.js", "TypeScript", "PostgreSQL"]} /></div>
       </article>
     </div>
   </section>

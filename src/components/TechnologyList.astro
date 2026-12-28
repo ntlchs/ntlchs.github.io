@@ -1,0 +1,21 @@
+---
+import "devicon/devicon.min.css";
+interface Props {
+  technologies: string[];
+}
+const { technologies } = Astro.props;
+const icons: Record<string, string> = {
+  Figma: "figma-plain", React: "react-original", "Next.js": "nextjs-plain",
+  TypeScript: "typescript-plain", PostgreSQL: "postgresql-plain",
+  "Node.js": "nodejs-plain", Git: "git-plain", "Tailwind CSS": "tailwindcss-plain",
+  Kubernetes: "kubernetes-plain", Docker: "docker-plain",
+  HTML: "html5-plain", CSS: "css3-plain", JavaScript: "javascript-plain",
+  Express: "express-original", Sequelize: "sequelize-plain",
+};
+---
+<ul class="technology-list" aria-label="Technologies">
+  {technologies.map(name => <li title={name}>
+    {icons[name] && <i class={`devicon-${icons[name]}`} aria-hidden="true"></i>}
+    <span>{name}</span>
+  </li>)}
+</ul>

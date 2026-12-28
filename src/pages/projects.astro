@@ -5,14 +5,16 @@ import TechnologyList from "../components/TechnologyList.astro";
 interface Project {
   name: string;
   role: string;
+  date: string;
   description: string;
   href: string;
   desktop?: string;
   mobile?: string;
   technologies?: string[];
 }
-const featured: Project = {
+const viumeupet: Project = {
   name: "ViuMeuPet",
+  date: "May 2023",
   role: "Product design · Full-stack development",
   description: "A platform for helping people locate lost pets through social media. I worked on the visual identity, hero, interface design and full-stack development.",
   href: "https://www.viumeupet.com.br/",
@@ -20,11 +22,14 @@ const featured: Project = {
   mobile: "/images/projects/viumeupet-mobile.webp",
   technologies: ["Figma", "React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Git", "Tailwind CSS"],
 };
+const featured: Project = {
+  name: "Leonardo Pohlmann", date: "Dec 2026", role: "Web design & development", description: "A website for a psychologist, with a focus on clear communication and online appointment requests.", href: "https://leopohlmannpsi.com", desktop: "/images/projects/leonardo-desktop.webp", mobile: "/images/projects/leonardo-mobile.webp", technologies: ["HTML", "CSS", "JavaScript"],
+};
 const projects: Project[] = [
-  { name: "Estúdio Hennicka", role: "Web design & development", description: "A website for a creative studio, with a portfolio and a content management system.", href: "https://estudiohennicka.tech", desktop: "/images/projects/hennicka-desktop.webp", mobile: "/images/projects/hennicka-mobile.webp", technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"] },
-  { name: "Leonardo Pohlmann", role: "Web design & development", description: "A website for a psychologist, with a focus on clear communication and online appointment requests.", href: "https://leopohlmannpsi.com", desktop: "/images/projects/leonardo-desktop.webp", technologies: ["HTML", "CSS", "JavaScript"] },
-  { name: "Pocket Deck", role: "Personal project", description: "A deck builder and collection manager for Pokémon TCG Pocket, with AI-assisted deck suggestions.", href: "https://pocketdeck.win", desktop: "/images/projects/pocketdeck-desktop.webp", technologies: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Vite"] },
-  { name: "seiquem.link", role: "Personal project · In progress", description: "An idea for finding trusted recommendations through personal networks.", href: "" },
+  { name: "Estúdio Hennicka", date: "Dec 2026", role: "Web design & development", description: "A website for a creative studio, with a portfolio and a content management system.", href: "https://estudiohennicka.tech", desktop: "/images/projects/hennicka-desktop.webp", mobile: "/images/projects/hennicka-mobile.webp", technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"] },
+  { name: "Pocket Deck", date: "Dec 2026", role: "Personal project", description: "A deck builder and collection manager for Pokémon TCG Pocket, with AI-assisted deck suggestions.", href: "https://pocketdeck.win", desktop: "/images/projects/pocketdeck-desktop.webp", mobile: "/images/projects/pocketdeck-mobile.webp", technologies: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Vite"] },
+  { name: "seiquem.link", date: "Dec 2026", role: "Personal project · In progress", description: "An idea for finding trusted recommendations through personal networks.", href: "" },
+  viumeupet,
 ];
 ---
 <PortfolioLayout title="Projects" description="A selection of Natália Chies's web design, development and independent software projects.">
@@ -35,7 +40,7 @@ const projects: Project[] = [
   <article class="project-card project-featured mb-10">
     <ProjectPreview name={featured.name} desktop={featured.desktop!} mobile={featured.mobile} />
     <div class="project-info">
-      <span class="small-label">{featured.role}</span>
+      <span class="small-label">{featured.role} · {featured.date}</span>
       <h2>{featured.name}</h2>
       <p>{featured.description}</p>
       <TechnologyList technologies={featured.technologies!} />
@@ -48,7 +53,7 @@ const projects: Project[] = [
       {projects.map(project => <article class:list={["project-card", {"project-pending": !project.desktop}]}>
         {project.desktop && <ProjectPreview name={project.name} desktop={project.desktop} mobile={project.mobile} />}
         <div class="project-info">
-          <span class="small-label">{project.role}</span>
+          <span class="small-label">{project.role} · {project.date}</span>
           <h2>{project.name}</h2>
           <p>{project.description}</p>
           {project.technologies && <TechnologyList technologies={project.technologies} />}

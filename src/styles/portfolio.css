@@ -140,15 +140,16 @@ strong { color: var(--text); font-weight: 600; }
   50% { --accent: #41d9e8; }
   75% { --accent: #ffe39a; }
 }
-@keyframes hologram-color {
-  0%, 100% { filter: hue-rotate(0deg) saturate(1); }
-  25% { filter: hue-rotate(12deg) saturate(1.04); }
-  50% { filter: hue-rotate(-10deg) saturate(1.03); }
-  75% { filter: hue-rotate(6deg) saturate(1.01); }
-}
-@keyframes hologram-shine {
-  0% { transform: translateX(-54px); }
-  70%, 100% { transform: translateX(150px); }
+@keyframes holographic-reflection {
+  0% { fill: var(--f0); }
+  12.5% { fill: var(--f1); }
+  25% { fill: var(--f2); }
+  37.5% { fill: var(--f3); }
+  50% { fill: var(--f4); }
+  62.5% { fill: var(--f5); }
+  75% { fill: var(--f6); }
+  87.5% { fill: var(--f7); }
+  100% { fill: var(--f0); }
 }
 :root { animation: accent-cycle 28s ease-in-out infinite; }
 .hero-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 56px; }
@@ -165,18 +166,16 @@ strong { color: var(--text); font-weight: 600; }
 .holo-stage { width: min(100%, 395px); aspect-ratio: 1; display: grid; place-items: center; }
 .holo-static { width: 92%; aspect-ratio: 1; display: grid; place-items: center; }
 .holo-art { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-.holo-colors { animation: hologram-color 28s ease-in-out infinite; }
-.holo-shimmer { animation: hologram-shine 10s ease-in-out infinite; }
+.holo-pixel { animation: holographic-reflection 8s linear infinite; animation-delay: var(--phase); }
 .motion-toggle { background: none; border: 0; padding: 6px 10px; color: var(--muted); font: .7rem var(--mono); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .motion-toggle:hover { color: var(--text); }
 .motion-toggle:disabled { cursor: default; opacity: .6; }
-:root[data-motion="paused"], :root[data-motion="paused"] .holo-colors, :root[data-motion="paused"] .holo-shimmer { animation-play-state: paused; }
+:root[data-motion="paused"], :root[data-motion="paused"] .holo-pixel { animation-play-state: paused; }
 @media(max-width: 750px) {
   .hero-split { grid-template-columns: 1fr; gap: 24px; }
   .holo-stage { width: min(100%, 275px); }
   .hero-split .hero-heading h1 { font-size: clamp(3.1rem, 11vw, 4.8rem); }
 }
 @media(prefers-reduced-motion: reduce) {
-  :root, .holo-colors, .holo-shimmer { animation: none !important; }
-  .holo-shimmer { display: none; }
+  :root, .holo-pixel { animation: none !important; }
 }

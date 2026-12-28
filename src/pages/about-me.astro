@@ -1,10 +1,32 @@
 ---
-import AboutMeContainer from "@components/AboutMeContainer";
-import PageTitle from "@components/PageTitle";
-import PageLayout from "@layouts/PageLayout.astro";
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 ---
-
-<PageLayout title="About Me">
-  <PageTitle>A little bit about me</PageTitle>
-  <AboutMeContainer />
-</PageLayout>
+<PortfolioLayout title="About" description="About Natália Chies, her work at SAP and independent work in web design and development.">
+  <section class="page-heading">
+    <h1>A little about me.</h1>
+    <p class="intro">I'm Natália Chies, a software developer based in Porto Alegre, Brazil.</p>
+  </section>
+  <section class="prose">
+    <p>I work at SAP with observability and infrastructure, mostly in Kubernetes environments. I like figuring out how things work, why they break, and how to make them easier to maintain.</p>
+    <p>I also work as a freelance web designer and developer. I got into web development partly because I wanted to make things I could actually see and interact with. That interest never really went away, even as my work moved closer to infrastructure.</p>
+    <p>Outside work, I enjoy creative coding, pixel art, and making small projects just because they're fun to build.</p>
+  </section>
+  <section class="section" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <div class="experience-list">
+      <article class="experience-item">
+        <span class="small-label">Current · SAP</span>
+        <div><h3>Observability & Infrastructure</h3><p>Cloud-native systems, logging infrastructure, deployment tooling and operational reliability.</p><div class="tech-line">Kubernetes / Docker / Helm / OpenSearch / Fluentd / CI/CD</div></div>
+      </article>
+      <article class="experience-item">
+        <span class="small-label">2023 — present</span>
+        <div><h3>Freelance Web Designer & Developer</h3><p>Visual design, responsive interfaces and full-stack development for independent projects and clients.</p><div class="tech-line">Figma / React / Next.js / TypeScript / Tailwind CSS / PostgreSQL</div></div>
+      </article>
+      <article class="experience-item">
+        <span class="small-label">Previous · ViuMeuPet</span>
+        <div><h3>Full-Stack Developer</h3><p>Designed and developed parts of a web application for locating lost pets, including the hero, visual identity, reusable interfaces and backend integration.</p><div class="tech-line">React / Next.js / TypeScript / PostgreSQL</div></div>
+      </article>
+    </div>
+  </section>
+  <div class="actions"><a href="/projects" class="pixel-button">See my projects ↗</a><a href="/contact" class="quiet-button">Contact</a></div>
+</PortfolioLayout>

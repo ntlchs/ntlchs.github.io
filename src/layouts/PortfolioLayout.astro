@@ -1,0 +1,60 @@
+---
+import "@fontsource/pixelify-sans/600.css";
+import { GoogleAnalytics } from "astro-google-analytics";
+import "../styles/portfolio.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about-me", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://ntlchs.github.io");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e0e17" />
+    <meta property="og:title" content={title + " — Natália Chies"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.toString()} />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="icon" type="image/svg+xml" href="/images/pixel-cat.svg" />
+    <title>{title} — Natália Chies</title>
+    <GoogleAnalytics id="G-RQKP6XGB3T" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a href="/" class="wordmark" aria-label="Natália Chies, home">ntlchs<span>.</span></a>
+        <nav aria-label="Main navigation" class="site-nav">
+          {links.map(({href,label}) => <a href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="shell grow">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>© {new Date().getFullYear()} Natália Chies</span>
+        <div class="footer-links">
+          <a href="https://github.com/ntlchs">GitHub</a>
+          <a href="https://www.linkedin.com/in/nataliachies/">LinkedIn</a>
+          <a href="https://openprocessing.org/user/210757">Creative coding</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

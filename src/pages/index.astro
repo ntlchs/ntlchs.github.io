@@ -1,8 +1,63 @@
 ---
-import PageLayout from "@layouts/PageLayout.astro";
-import Hero from "src/components/Hero";
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import HologramDog from "../components/HologramDog.astro";
 ---
-
-<PageLayout title="Portfolio">
-  <Hero />
-</PageLayout>
+<PortfolioLayout title="Home" description="Natália Chies — software developer in observability and infrastructure at SAP, and freelance web designer and developer.">
+  <section class="hero hero-split">
+    <div class="hero-copy">
+    <div class="hero-heading">
+      <h1>Natália <span>Chies.</span></h1>
+    </div>
+    <p class="role-line">Observability & infrastructure / Web design & development</p>
+    <p class="intro">I'm a software developer at <strong>SAP</strong>, working with observability and infrastructure. I also design and build websites as a freelancer. I like being involved in both the design and the code, especially when there's room to get creative.</p>
+    <div class="actions">
+      <a class="pixel-button" href="/projects">View my work <span aria-hidden="true">↗</span></a>
+      <a class="quiet-button" href="/contact">Get in touch</a>
+    </div>
+    </div>
+    <figure class="holo-figure">
+      <div class="holo-stage"><div class="holo-turn"><HologramDog /></div></div>
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause animation</button>
+    </figure>
+  </section>
+  <section class="section" aria-labelledby="work-heading">
+    <div class="section-heading"><h2 id="work-heading">What I do</h2><a class="text-link" href="/about-me">About me ↗</a></div>
+    <div class="split">
+      <article class="focus-item">
+        <span class="small-label">SAP</span>
+        <h3>Observability & infrastructure</h3>
+        <p>I work with cloud-native systems, Kubernetes, logging pipelines and the tools that help teams understand what's happening in their infrastructure.</p>
+      </article>
+      <article class="focus-item">
+        <span class="small-label">Freelance</span>
+        <h3>Web design & development</h3>
+        <p>I design websites and digital products, from visual identity and interface design to development and deployment.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="selected-heading">
+    <div class="section-heading"><h2 id="selected-heading">Selected work</h2><a class="text-link" href="/projects">All projects ↗</a></div>
+    <div class="work-list">
+      <div class="work-row"><div><h3>ViuMeuPet</h3><p>Web application for locating lost pets.</p></div><span class="small-label">Design · Development</span></div>
+      <div class="work-row"><div><h3>Estúdio Hennicka</h3><p>Website and digital presence for a creative studio.</p></div><span class="small-label">Design · Development</span></div>
+      <div class="work-row"><div><h3>Pocket Deck</h3><p>Deck building and collection management for Pokémon TCG Pocket.</p></div><span class="small-label">Personal project</span></div>
+    </div>
+  </section>
+  <script>
+    const control = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function syncMotion() {
+      if (!control) return;
+      const paused = reduced.matches || document.documentElement.dataset.motion === "paused";
+      control.textContent = reduced.matches ? "Motion reduced" : paused ? "Resume animation" : "Pause animation";
+      control.setAttribute("aria-pressed", String(paused));
+      control.disabled = reduced.matches;
+    }
+    syncMotion();
+    reduced.addEventListener("change", syncMotion);
+    control?.addEventListener("click", () => {
+      document.documentElement.dataset.motion = document.documentElement.dataset.motion === "paused" ? "running" : "paused";
+      syncMotion();
+    });
+  </script>
+</PortfolioLayout>

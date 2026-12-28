@@ -121,23 +121,5 @@ export const experiences: { [key: string]: Experience } = {
     technologies: [],
     started: "March 2023",
   },
-  Moinho: {
-    type: ["project"],
-    title: "Moinho Consultoria",
-    link: "https://www.moinhoconsultoria.com.br/",
-    role: "Front-End Developer",
-    images: {
-      mobile: "/images/moinho-mobile.png",
-      desktop: "/images/moinho-desktop.png",
-    },
-    description:
-      "Portfolio Website for Moinho Consultoria, a Consultancy company",
-    activities: [
-      "Website development with React.js and Next.js",
-      "SEO and performance optimization (web vitals)",
-      "Version control using git and pull requests on GitHub",
-    ],
-    technologies: [techSkills.React, techSkills.TypeScript, techSkills.Git],
-    started: "October 2023",
-  },
+
 };

@@ -1,19 +1,24 @@
 ---
-import ContactForm from "@components/ContactForm";
-import ContactInfo from "@components/ContactInfo";
-import { DownloadCV } from "@components/Link";
-import PageTitle from "@components/PageTitle";
-import PageLayout from "@layouts/PageLayout.astro";
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 ---
-
-<PageLayout title="Contact">
-  <PageTitle>Contact</PageTitle>
-  <ContactInfo />
-
-  <p class="max-w-xl p-lg tablet:p-0">
-    If you have any questions or would like to get in touch, please feel free to
-    contact me using the form below.
-  </p>
-  <ContactForm />
-  <DownloadCV />
-</PageLayout>
+<PortfolioLayout title="Contact" description="Get in touch with Natália Chies for freelance web design and development or professional conversations.">
+  <section class="page-heading">
+    <h1>Let's talk.</h1>
+    <p class="intro">Have a project in mind or just want to get in touch? Feel free to send me a message.</p>
+  </section>
+  <section class="contact-layout" aria-label="Contact options">
+    <div class="contact-details">
+      <p><strong>Email</strong><br /><a href="mailto:nataliachies@gmail.com">nataliachies@gmail.com</a></p>
+      <p><strong>LinkedIn</strong><br /><a href="https://www.linkedin.com/in/nataliachies/">linkedin.com/in/nataliachies</a></p>
+      <p><strong>GitHub</strong><br /><a href="https://github.com/ntlchs">github.com/ntlchs</a></p>
+      <p>Based in Porto Alegre, Brazil.</p>
+    </div>
+    <form class="contact-form" action="https://formspree.io/f/mgejjpwl" method="POST">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="150" required /></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
+      <div class="field"><label for="company">Company (optional)</label><input id="company" name="company" autocomplete="organization" maxlength="150" /></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" maxlength="5000" required></textarea></div>
+      <button class="pixel-button" type="submit">Send message ↗</button>
+    </form>
+  </section>
+</PortfolioLayout>

@@ -15,6 +15,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://ntlchs.github.io");
+const socialImage = new URL("/images/social-preview.png", canonical).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -27,6 +28,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://ntlchs.gith
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="630" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Iridescent pixel art balloon dog" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title + " — Natália Chies"} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Iridescent pixel art balloon dog" />
     <link rel="canonical" href={canonical.toString()} />
     <link rel="icon" type="image/svg+xml" href="/images/pixel-cat.svg" />
     <title>{title} — Natália Chies</title>
